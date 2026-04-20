@@ -1,0 +1,948 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0d1b2a;
+    --navy2: #14253a;
+    --navy3: #1c3050;
+    --accent: #3a8fff;
+    --accent2: #5ba3ff;
+    --muted: #8ca3be;
+    --border: rgba(58,143,255,0.15);
+    --card-bg: rgba(20,37,58,0.85);
+    --text: #e8f0fa;
+    --text2: #8ca3be;
+    --green: #2dd4a0;
+    --amber: #f5a623;
+  }
+
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .layout {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 220px;
+    min-width: 220px;
+    background: var(--navy2);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 28px 0 20px;
+    position: fixed;
+    top: 0; left: 0;
+    height: 100vh;
+    z-index: 10;
+  }
+
+  .sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 20px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo-icon {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, var(--accent), #1a5fcc);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: #fff;
+  }
+
+  .logo-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 0.04em;
+  }
+
+  .sidebar-nav {
+    padding: 20px 12px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.18s;
+    font-size: 13px;
+    color: var(--muted);
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+  }
+
+  .nav-item:hover { background: rgba(58,143,255,0.08); color: var(--text); }
+  .nav-item.active { background: rgba(58,143,255,0.15); color: var(--accent2); }
+
+  .nav-icon {
+    width: 16px; height: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+
+  .sidebar-footer {
+    padding: 16px 20px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .profile-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .avatar-sm {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #1a5fcc);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .avatar-sm-text { font-size: 12px; color: var(--muted); line-height: 1.3; }
+  .avatar-sm-text strong { display: block; color: var(--text); font-size: 12px; }
+
+  /* MAIN */
+  .main {
+    margin-left: 220px;
+    flex: 1;
+    padding: 0;
+    min-height: 100vh;
+  }
+
+  /* SECTIONS */
+  .section { display: none; padding: 32px 32px; }
+  .section.active { display: block; }
+
+  /* ---- INICIO ---- */
+  .hero {
+    background: linear-gradient(135deg, var(--navy2) 0%, var(--navy3) 100%);
+    border-radius: 16px;
+    padding: 40px 40px 32px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(58,143,255,0.12) 0%, transparent 70%);
+  }
+
+  .hero-grid { display: flex; gap: 32px; align-items: center; position: relative; z-index: 1; }
+
+  .avatar-lg {
+    width: 96px; height: 96px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 3px solid rgba(58,143,255,0.4);
+    box-shadow: 0 0 32px rgba(58,143,255,0.25);
+    overflow: hidden;
+    background: var(--navy3);
+  }
+  .avatar-lg img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .hero-info h1 { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+  .hero-info .subtitle { font-size: 14px; color: var(--accent2); margin: 4px 0 10px; font-weight: 500; }
+  .hero-info p { font-size: 13px; color: var(--muted); line-height: 1.6; max-width: 480px; }
+
+  .badge-row { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    background: rgba(58,143,255,0.12);
+    color: var(--accent2);
+    border: 1px solid rgba(58,143,255,0.25);
+    font-family: 'DM Mono', monospace;
+  }
+  .badge.green { background: rgba(45,212,160,0.1); color: var(--green); border-color: rgba(45,212,160,0.25); }
+
+  /* STATS ROW */
+  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
+  .stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    backdrop-filter: blur(8px);
+  }
+  .stat-label { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 6px; }
+  .stat-value { font-size: 24px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+  .stat-sub { font-size: 11px; color: var(--green); margin-top: 2px; }
+
+  /* ---- ACTIVIDADES ---- */
+  .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .section-title { font-size: 20px; font-weight: 700; color: var(--text); }
+  .section-tag { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; background: rgba(58,143,255,0.08); border: 1px solid var(--border); padding: 4px 12px; border-radius: 20px; }
+
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+
+  .act-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .act-card:hover {
+    border-color: rgba(58,143,255,0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+
+  .act-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .act-card:hover::before { opacity: 1; }
+
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 12px; }
+  .card-icon { font-size: 20px; width: 36px; height: 36px; background: rgba(58,143,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+  .card-date { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
+  .card-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.3; }
+  .card-desc { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 16px; }
+
+  .card-footer { display: flex; align-items: center; justify-content: space-between; }
+  .card-status { font-size: 10px; padding: 3px 10px; border-radius: 20px; font-family: 'DM Mono', monospace; font-weight: 500; }
+  .status-done { background: rgba(45,212,160,0.1); color: var(--green); border: 1px solid rgba(45,212,160,0.25); }
+  .status-prog { background: rgba(245,166,35,0.1); color: var(--amber); border: 1px solid rgba(245,166,35,0.25); }
+
+  .btn-ver {
+    font-size: 11px;
+    color: var(--accent2);
+    background: rgba(58,143,255,0.1);
+    border: 1px solid rgba(58,143,255,0.25);
+    padding: 5px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    transition: all 0.15s;
+  }
+  .btn-ver:hover { background: rgba(58,143,255,0.2); }
+
+  /* ---- DETALLE ---- */
+  .detail-view { display: none; }
+  .detail-view.visible { display: block; }
+  .cards-view { }
+  .cards-view.hidden { display: none; }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 20px;
+    transition: color 0.15s;
+  }
+  .back-btn:hover { color: var(--accent2); }
+
+  .detail-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+  }
+
+  .detail-header { margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .detail-title { font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .detail-meta { font-size: 12px; color: var(--muted); font-family: 'DM Mono', monospace; }
+
+  .detail-section { margin-bottom: 24px; }
+  .detail-section h3 { font-size: 12px; color: var(--accent2); font-family: 'DM Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+  .detail-section p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+  .code-block {
+    background: #0a1520;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: #7dd3fc;
+    line-height: 1.7;
+    overflow-x: auto;
+  }
+
+  .code-block .kw { color: #818cf8; }
+  .code-block .fn { color: #34d399; }
+  .code-block .str { color: #fbbf24; }
+  .code-block .cm { color: #475569; }
+
+  .evidence-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .evidence-box {
+    background: rgba(58,143,255,0.05);
+    border: 1px dashed rgba(58,143,255,0.25);
+    border-radius: 10px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .evidence-box span:first-child { font-size: 20px; }
+
+  /* ---- PROGRESO ---- */
+  .progress-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  .prog-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+  }
+
+  .prog-label { font-size: 13px; color: var(--text); margin-bottom: 10px; font-weight: 500; display: flex; justify-content: space-between; }
+  .prog-label span { color: var(--muted); font-size: 12px; }
+
+  .prog-bar-bg { background: rgba(255,255,255,0.06); border-radius: 6px; height: 8px; overflow: hidden; margin-bottom: 6px; }
+  .prog-bar { height: 8px; border-radius: 6px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 0.6s ease; }
+
+  .radar-container { grid-column: 1/-1; display: flex; justify-content: center; align-items: center; padding: 12px 0; }
+
+  .skills-list { display: flex; flex-direction: column; gap: 14px; }
+
+  /* ---- CONTACTO ---- */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .contact-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+  }
+  .contact-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .contact-icon { width: 38px; height: 38px; background: rgba(58,143,255,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .contact-label { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
+  .contact-val { font-size: 13px; color: var(--text); margin-top: 2px; }
+
+  .full-span { grid-column: 1/-1; }
+
+  /* ---- PROYECTOS ---- */
+  .proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+
+  .proj-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    text-decoration: none;
+    color: inherit;
+    display: flex; flex-direction: column; gap: 12px;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .proj-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .proj-card:hover { border-color: rgba(58,143,255,0.45); transform: translateY(-3px); box-shadow: 0 10px 36px rgba(0,0,0,0.35); }
+  .proj-card:hover::before { opacity: 1; }
+
+  .proj-top { display: flex; align-items: center; justify-content: space-between; }
+  .proj-badge { font-size: 10px; font-family: 'DM Mono', monospace; font-weight: 500; padding: 3px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .pb-blue   { background: rgba(58,143,255,0.15); color: var(--accent2); border: 1px solid rgba(58,143,255,0.3); }
+  .pb-teal   { background: rgba(45,212,160,0.12); color: var(--green);   border: 1px solid rgba(45,212,160,0.3); }
+  .pb-coral  { background: rgba(245,166,35,0.12); color: var(--amber);   border: 1px solid rgba(245,166,35,0.3); }
+
+  .proj-arrow { font-size: 14px; color: var(--muted); transition: transform 0.2s, color 0.2s; }
+  .proj-card:hover .proj-arrow { transform: translate(3px,-3px); color: var(--accent2); }
+
+  .proj-name { font-size: 17px; font-weight: 700; color: var(--text); }
+  .proj-desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; flex: 1; }
+
+  .proj-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .proj-tags span { font-size: 10px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 6px; padding: 3px 9px; color: var(--muted); font-family: 'DM Mono', monospace; }
+
+  .proj-live { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-family: 'DM Mono', monospace; color: var(--green); margin-top: 2px; }
+  .proj-live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 1.8s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 640px) {
+    .sidebar { width: 56px; min-width: 56px; }
+    .logo-text, .nav-item span, .sidebar-footer { display: none; }
+    .main { margin-left: 56px; }
+    .section { padding: 20px 16px; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .hero-grid { flex-direction: column; text-align: center; }
+    .progress-grid, .contact-grid { grid-template-columns: 1fr; }
+    .evidence-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">&lt;/&gt;</div>
+      <span class="logo-text">Portafolio</span>
+    </div>
+    <div class="sidebar-nav">
+      <button class="nav-item active" onclick="showSection('inicio', this)">
+        <div class="nav-icon">⊞</div><span>Inicio</span>
+      </button>
+      <button class="nav-item" onclick="showSection('actividades', this)">
+        <div class="nav-icon">◈</div><span>Actividades</span>
+      </button>
+      <button class="nav-item" onclick="showSection('proyectos', this)">
+        <div class="nav-icon">⊡</div><span>Proyectos</span>
+      </button>
+      <button class="nav-item" onclick="showSection('progreso', this)">
+        <div class="nav-icon">◑</div><span>Progreso</span>
+      </button>
+      <button class="nav-item" onclick="showSection('contacto', this)">
+        <div class="nav-icon">◎</div><span>Contacto</span>
+      </button>
+    </div>
+    <div class="sidebar-footer">
+      <div class="profile-mini">
+        <div class="avatar-sm" style="background:none;overflow:hidden;padding:0"><img src="yo.jpeg" alt="Aaron" style="width:100%;height:100%;object-fit:cover;border-radius:50%"/></div>
+        <div class="avatar-sm-text">
+          <strong>Aaron I.</strong>
+          <span>UTL Durango</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- INICIO -->
+    <section id="inicio" class="section active">
+      <div class="hero">
+        <div class="hero-grid">
+          <div class="avatar-lg"><img src="yo.jpeg" alt="Aaron Interian"/></div>
+          <div class="hero-info">
+            <h1>Aaron Interian</h1>
+            <div class="subtitle">Estudiante de Tecnologías de la Información</div>
+            <p>Estudiante de la Universidad Tecnológica de la Laguna Durango, con enfoque en Programación de Redes. Apasionado por la infraestructura de redes, protocolos de comunicación y el desarrollo de soluciones tecnológicas.</p>
+            <div class="badge-row">
+              <span class="badge">UTL Durango</span>
+              <span class="badge">Prog. Redes</span>
+              <span class="badge green">● Activo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Actividades</div>
+          <div class="stat-value">6</div>
+          <div class="stat-sub">↑ Totales</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Completadas</div>
+          <div class="stat-value">4</div>
+          <div class="stat-sub">↑ 66%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">En progreso</div>
+          <div class="stat-value">2</div>
+          <div class="stat-sub">↗ En curso</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Categorías</div>
+          <div class="stat-value">1</div>
+          <div class="stat-sub">Prog. Redes</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div class="section-title">Actividades recientes</div>
+      </div>
+      <div class="cards-grid" id="home-cards"></div>
+    </section>
+
+    <!-- ACTIVIDADES -->
+    <section id="actividades" class="section">
+      <div class="section-header">
+        <div class="section-title">Programación de Redes</div>
+        <div class="section-tag">6 actividades</div>
+      </div>
+      <div class="cards-view" id="act-cards-view">
+        <div class="cards-grid" id="act-cards"></div>
+      </div>
+      <div class="detail-view" id="detail-view">
+        <button class="back-btn" onclick="backToCards()">← volver a actividades</button>
+        <div class="detail-card" id="detail-content"></div>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos" class="section">
+      <div class="section-header">
+        <div class="section-title">Proyectos</div>
+        <div class="section-tag">3 proyectos</div>
+      </div>
+      <div class="proj-grid">
+
+        <a href="https://seusara.github.io/pagina-con-mapa/" target="_blank" class="proj-card">
+  <div class="proj-top">
+    <span class="proj-badge pb-blue">Mapa Web</span>
+    <span class="proj-arrow">↗</span>
+  </div>
+  <div class="proj-name">Mapa de Lugares</div>
+  <div class="proj-desc">
+    Aplicación web interactiva con OpenStreetMap y Supabase para guardar,
+    visualizar y gestionar ubicaciones en tiempo real.
+  </div>
+  <div class="proj-tags">
+    <span>JavaScript</span>
+    <span>Leaflet</span>
+    <span>Supabase</span>
+  </div>
+  <span class="proj-live">En línea</span>
+</a>
+
+        <a href="https://neopc-oy3u95u8l-seusaras-projects.vercel.app/" target="_blank" class="proj-card">
+          <div class="proj-top">
+            <span class="proj-badge pb-blue">Web App</span>
+            <span class="proj-arrow">↗</span>
+          </div>
+          <div class="proj-name">NeoPc</div>
+          <div class="proj-desc">Plataforma web desarrollada con tecnologías modernas, enfocada en la experiencia de usuario, rendimiento y diseño limpio.</div>
+          <div class="proj-tags"><span>HTML/CSS</span><span>JavaScript</span><span>Vercel</span></div>
+          <span class="proj-live">En línea</span>
+        </a>
+
+        <a href="https://safeswap-drab.vercel.app/" target="_blank" class="proj-card">
+          <div class="proj-top">
+            <span class="proj-badge pb-teal">Marketplace</span>
+            <span class="proj-arrow">↗</span>
+          </div>
+          <div class="proj-name">SafeSwap</div>
+          <div class="proj-desc">Sistema de intercambio seguro de cuentas digitales con mecanismos de confianza, protección de comprador y vendedor mediante escrow.</div>
+          <div class="proj-tags"><span>React</span><span>Node.js</span><span>Vercel</span></div>
+          <span class="proj-live">En línea</span>
+        </a>
+
+        <a href="https://seusara.github.io/Curriculum-vitae/" target="_blank" class="proj-card">
+          <div class="proj-top">
+            <span class="proj-badge pb-coral">CV Interactivo</span>
+            <span class="proj-arrow">↗</span>
+          </div>
+          <div class="proj-name">Curriculum Vitae</div>
+          <div class="proj-desc">CV personal interactivo publicado con GitHub Pages. Diseño limpio y profesional construido con HTML, CSS y JavaScript puro.</div>
+          <div class="proj-tags"><span>HTML</span><span>CSS</span><span>GitHub Pages</span></div>
+          <span class="proj-live">En línea</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- PROGRESO -->
+    <section id="progreso" class="section">
+      <div class="section-header">
+        <div class="section-title">Progreso y desempeño</div>
+        <div class="section-tag">Cuatrimestre actual</div>
+      </div>
+      <div class="progress-grid">
+        <div class="prog-card">
+          <div class="section-header" style="margin-bottom:18px">
+            <span style="font-size:13px;font-weight:600;color:var(--text)">Habilidades técnicas</span>
+          </div>
+          <div class="skills-list">
+            <div>
+              <div class="prog-label">Protocolos TCP/IP <span>88%</span></div>
+              <div class="prog-bar-bg"><div class="prog-bar" style="width:88%"></div></div>
+            </div>
+            <div>
+              <div class="prog-label">Configuración de routers <span>75%</span></div>
+              <div class="prog-bar-bg"><div class="prog-bar" style="width:75%"></div></div>
+            </div>
+            <div>
+              <div class="prog-label">Subredes / CIDR <span>80%</span></div>
+              <div class="prog-bar-bg"><div class="prog-bar" style="width:80%"></div></div>
+            </div>
+            <div>
+              <div class="prog-label">Sockets en Python <span>70%</span></div>
+              <div class="prog-bar-bg"><div class="prog-bar" style="width:70%"></div></div>
+            </div>
+            <div>
+              <div class="prog-label">Wireshark / Análisis <span>65%</span></div>
+              <div class="prog-bar-bg"><div class="prog-bar" style="width:65%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="prog-card">
+          <div class="section-header" style="margin-bottom:18px">
+            <span style="font-size:13px;font-weight:600;color:var(--text)">Actividades por estado</span>
+          </div>
+          <canvas id="donut" width="200" height="200" style="display:block;margin:0 auto;max-width:180px"></canvas>
+          <div style="display:flex;gap:20px;justify-content:center;margin-top:16px">
+            <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)">
+              <div style="width:10px;height:10px;border-radius:50%;background:var(--green)"></div>Completadas (4)
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)">
+              <div style="width:10px;height:10px;border-radius:50%;background:var(--amber)"></div>En progreso (2)
+            </div>
+          </div>
+        </div>
+        <div class="prog-card full-span">
+          <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:18px">Actividad por semana</div>
+          <canvas id="barChart" height="120"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="section">
+      <div class="section-header">
+        <div class="section-title">Información personal</div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div style="font-size:12px;color:var(--accent2);font-family:'DM Mono',monospace;letter-spacing:.08em;margin-bottom:18px;text-transform:uppercase">Datos académicos</div>
+          <div class="contact-row">
+            <div class="contact-icon">🎓</div>
+            <div><div class="contact-label">Universidad</div><div class="contact-val">Universidad Tecnológica de la Laguna Durango</div></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">📚</div>
+            <div><div class="contact-label">Carrera</div><div class="contact-val">Tecnologías de la Información</div></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">🖧</div>
+            <div><div class="contact-label">Especialidad</div><div class="contact-val">Programación de Redes</div></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">🗓</div>
+            <div><div class="contact-label">Periodo</div><div class="contact-val">2025 — Activo</div></div>
+          </div>
+          <div class="contact-row" style="margin-bottom:0">
+            <div class="contact-icon">📍</div>
+            <div><div class="contact-label">Ciudad</div><div class="contact-val">Durango, México</div></div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div style="font-size:12px;color:var(--accent2);font-family:'DM Mono',monospace;letter-spacing:.08em;margin-bottom:18px;text-transform:uppercase">Contacto directo</div>
+          <div class="contact-row">
+            <div class="contact-icon">📱</div>
+            <div><div class="contact-label">Teléfono / WhatsApp</div><div class="contact-val">871 556 7420</div></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">✉</div>
+            <div><div class="contact-label">Correo electrónico</div><div class="contact-val">aaron.interian@utlaguna.edu.mx</div></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">🐙</div>
+            <div><div class="contact-label">GitHub</div><div class="contact-val"><a href="https://github.com/seusara" target="_blank" style="color:var(--accent2);text-decoration:none">github.com/seusara</a></div></div>
+          </div>
+          <div class="contact-row" style="margin-bottom:0">
+            <div class="contact-icon">🌐</div>
+            <div><div class="contact-label">CV en línea</div><div class="contact-val"><a href="https://seusara.github.io/Curriculum-vitae/" target="_blank" style="color:var(--accent2);text-decoration:none">seusara.github.io/Curriculum-vitae</a></div></div>
+          </div>
+        </div>
+
+        <div class="contact-card full-span" style="display:flex;align-items:center;gap:28px;flex-wrap:wrap">
+          <div style="flex:1;min-width:220px">
+            <div style="font-size:12px;color:var(--accent2);font-family:'DM Mono',monospace;letter-spacing:.08em;margin-bottom:14px;text-transform:uppercase">Acerca de la universidad</div>
+            <p style="font-size:13px;color:var(--muted);line-height:1.7">La <strong style="color:var(--text)">Universidad Tecnológica de la Laguna Durango (UTLD)</strong> es una institución pública de educación superior ubicada en Durango, México. Ofrece programas de TSU e Ingeniería con orientación técnica y vinculación con el sector productivo. La carrera de <strong style="color:var(--text)">Tecnologías de la Información</strong> forma profesionales en desarrollo de software, redes y sistemas.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;min-width:180px">
+            <div style="background:rgba(58,143,255,0.08);border:1px solid var(--border);border-radius:10px;padding:14px 18px;text-align:center">
+              <div style="font-size:22px;font-weight:700;color:var(--text)">TSU</div>
+              <div style="font-size:11px;color:var(--muted);font-family:'DM Mono',monospace;margin-top:2px">Nivel actual</div>
+            </div>
+            <div style="background:rgba(45,212,160,0.07);border:1px solid rgba(45,212,160,0.2);border-radius:10px;padding:14px 18px;text-align:center">
+              <div style="font-size:22px;font-weight:700;color:var(--green)">● Activo</div>
+              <div style="font-size:11px;color:var(--muted);font-family:'DM Mono',monospace;margin-top:2px">Estado académico</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const actividades = [
+  {
+    id: 1,
+    titulo: "Configuración de VLAN con Cisco Packet Tracer",
+    fecha: "Mar 2025",
+    desc: "Diseño e implementación de redes virtuales locales (VLAN) utilizando switches Cisco en entorno simulado.",
+    status: "done",
+    fullDesc: "En esta actividad se llevó a cabo la configuración de VLANs en switches Cisco mediante Packet Tracer. Se segmentaron las redes por departamentos, configurando puertos de acceso y troncales, asegurando la comunicación inter-VLAN mediante un router-on-a-stick.",
+    code: `<span class="cm">! Configuración de VLAN en Switch Cisco</span>
+Switch> <span class="kw">enable</span>
+Switch# <span class="kw">configure terminal</span>
+Switch(config)# <span class="fn">vlan</span> <span class="str">10</span>
+Switch(config-vlan)# name Administracion
+Switch(config-vlan)# <span class="kw">exit</span>
+Switch(config)# <span class="fn">interface</span> FastEthernet0/1
+Switch(config-if)# switchport mode access
+Switch(config-if)# switchport access vlan <span class="str">10</span>`,
+    icon: "⬡"
+  },
+  {
+    id: 2,
+    titulo: "Programación de Sockets TCP en Python",
+    fecha: "Feb 2025",
+    desc: "Desarrollo de un servidor y cliente TCP utilizando la biblioteca socket de Python para comunicación en red.",
+    status: "done",
+    fullDesc: "Se desarrolló una aplicación cliente-servidor utilizando sockets TCP en Python. El servidor escucha en un puerto específico, acepta múltiples conexiones mediante hilos y responde a las peticiones del cliente. Se validaron datos enviados y se manejaron excepciones de red.",
+    code: `<span class="kw">import</span> socket
+<span class="kw">import</span> threading
+
+<span class="fn">def</span> handle_client(conn, addr):
+    <span class="cm"># Manejar cliente conectado</span>
+    data = conn.recv(<span class="str">1024</span>)
+    conn.send(<span class="str">b"Respuesta del servidor"</span>)
+    conn.close()
+
+server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+server.bind((<span class="str">''</span>, <span class="str">9090</span>))
+server.listen(<span class="str">5</span>)`,
+    icon: "◈"
+  },
+  {
+    id: 3,
+    titulo: "Análisis de tráfico con Wireshark",
+    fecha: "Feb 2025",
+    desc: "Captura y análisis de paquetes de red para identificar protocolos, latencias y anomalías en el tráfico.",
+    status: "done",
+    fullDesc: "Se utilizó Wireshark para capturar tráfico en tiempo real en una red local. Se filtraron paquetes por protocolo (HTTP, DNS, TCP), se analizaron handshakes, y se identificaron patrones sospechosos. Se generó un reporte detallado de los hallazgos.",
+    code: `<span class="cm"># Filtros utilizados en Wireshark</span>
+<span class="kw">ip.addr</span> == <span class="str">192.168.1.1</span>
+<span class="kw">tcp.port</span> == <span class="str">80</span>
+<span class="kw">http.request.method</span> == <span class="str">"GET"</span>
+<span class="cm"># Análisis de handshake TCP</span>
+<span class="fn">tcp.flags.syn</span> == <span class="str">1</span> <span class="kw">and</span> tcp.flags.ack == <span class="str">0</span>`,
+    icon: "◎"
+  },
+  {
+    id: 4,
+    titulo: "Implementación de protocolo HTTP básico",
+    fecha: "Mar 2025",
+    desc: "Desarrollo desde cero de un servidor HTTP/1.1 capaz de servir archivos estáticos y gestionar rutas.",
+    status: "done",
+    fullDesc: "Se implementó un servidor HTTP básico en Python sin librerías externas, capaz de interpretar solicitudes GET, servir archivos HTML/CSS/JS, retornar códigos de estado correctos (200, 404, 500) y manejar headers estándar del protocolo HTTP/1.1.",
+    code: `<span class="kw">import</span> socket, os
+
+<span class="fn">def</span> parse_request(data):
+    lines = data.split(<span class="str">b'\\r\\n'</span>)
+    method, path, _ = lines[<span class="str">0</span>].split()
+    <span class="kw">return</span> method.decode(), path.decode()
+
+<span class="fn">def</span> build_response(status, body):
+    header = <span class="str">f"HTTP/1.1 {status}\\r\\n"</span>
+    header += <span class="str">"Content-Type: text/html\\r\\n\\r\\n"</span>
+    <span class="kw">return</span> header.encode() + body`,
+    icon: "⊞"
+  },
+  {
+    id: 5,
+    titulo: "Diseño de subredes con CIDR",
+    fecha: "Abr 2025",
+    desc: "Cálculo y diseño de esquema de subredes utilizando CIDR para una empresa con múltiples sucursales.",
+    status: "prog",
+    fullDesc: "Actividad en progreso. Se está diseñando un esquema de subredes CIDR para una red corporativa con 5 sucursales. Se calculan rangos de IP, máscaras de subred, broadcast y hosts disponibles por segmento, optimizando el uso del espacio de direcciones IPv4.",
+    code: `<span class="cm"># Cálculo de subredes CIDR en Python</span>
+<span class="kw">import</span> ipaddress
+
+red = ipaddress.IPv4Network(<span class="str">'192.168.0.0/22'</span>)
+subredes = list(red.subnets(new_prefix=<span class="str">24</span>))
+
+<span class="kw">for</span> sub <span class="kw">in</span> subredes:
+    <span class="fn">print</span>(<span class="str">f"Red: {sub.network_address}"</span>)
+    <span class="fn">print</span>(<span class="str">f"Hosts: {sub.num_addresses - 2}"</span>)`,
+    icon: "◑"
+  },
+  {
+    id: 6,
+    titulo: "Simulación de enrutamiento OSPF",
+    fecha: "Abr 2025",
+    desc: "Configuración del protocolo de enrutamiento dinámico OSPF en una topología de red multi-área.",
+    status: "prog",
+    fullDesc: "Actividad en progreso. Se está configurando OSPF en una topología con 4 routers en distintas áreas. El objetivo es lograr convergencia de red, redistribución de rutas y análisis de la tabla de enrutamiento resultante usando Cisco Packet Tracer.",
+    code: `<span class="cm">! Configuración OSPF - Router Cisco</span>
+Router(config)# <span class="fn">router ospf</span> <span class="str">1</span>
+Router(config-router)# router-id <span class="str">1.1.1.1</span>
+Router(config-router)# <span class="fn">network</span> 10.0.0.0 0.0.0.3 area <span class="str">0</span>
+Router(config-router)# <span class="fn">network</span> 192.168.1.0 0.0.0.255 area <span class="str">1</span>
+Router(config-router)# passive-interface GigabitEthernet0/1`,
+    icon: "↻"
+  }
+];
+
+function renderCards(containerId, limit) {
+  const container = document.getElementById(containerId);
+  const data = limit ? actividades.slice(0, limit) : actividades;
+  container.innerHTML = data.map(a => `
+    <div class="act-card" onclick="showDetail(${a.id})">
+      <div class="card-top">
+        <div class="card-icon">${a.icon}</div>
+        <div class="card-date">${a.fecha}</div>
+      </div>
+      <div class="card-title">${a.titulo}</div>
+      <div class="card-desc">${a.desc}</div>
+      <div class="card-footer">
+        <span class="card-status ${a.status === 'done' ? 'status-done' : 'status-prog'}">${a.status === 'done' ? '✓ completada' : '↻ en progreso'}</span>
+        <button class="btn-ver">ver más →</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function showDetail(id) {
+  const a = actividades.find(x => x.id === id);
+  showSection('actividades', document.querySelector('.nav-item:nth-child(2)'));
+  document.getElementById('act-cards-view').classList.add('hidden');
+  const dv = document.getElementById('detail-view');
+  dv.classList.add('visible');
+  document.getElementById('detail-content').innerHTML = `
+    <div class="detail-header">
+      <div class="detail-title">${a.titulo}</div>
+      <div class="detail-meta">${a.fecha} &nbsp;·&nbsp; Programación de Redes &nbsp;·&nbsp;
+        <span style="color:${a.status==='done'?'var(--green)':'var(--amber)'}">${a.status==='done'?'✓ Completada':'↻ En progreso'}</span>
+      </div>
+    </div>
+    <div class="detail-section">
+      <h3>Descripción</h3>
+      <p>${a.fullDesc}</p>
+    </div>
+    <div class="detail-section">
+      <h3>Código / Comandos</h3>
+      <div class="code-block"><pre>${a.code}</pre></div>
+    </div>
+    <div class="detail-section">
+      <h3>Evidencias</h3>
+      <div class="evidence-grid">
+        <div class="evidence-box"><span>🖼</span><span>Captura de pantalla 1</span></div>
+        <div class="evidence-box"><span>🖼</span><span>Captura de pantalla 2</span></div>
+      </div>
+    </div>
+  `;
+}
+
+function backToCards() {
+  document.getElementById('act-cards-view').classList.remove('hidden');
+  document.getElementById('detail-view').classList.remove('visible');
+  document.getElementById('detail-content').innerHTML = '';
+}
+
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (id !== 'actividades' && id !== 'proyectos') backToCards();
+}
+
+renderCards('home-cards', 3);
+renderCards('act-cards');
+
+// Donut chart
+window.addEventListener('load', () => {
+  const ctx = document.getElementById('donut').getContext('2d');
+  new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      datasets: [{
+        data: [4, 2],
+        backgroundColor: ['#2dd4a0', '#f5a623'],
+        borderWidth: 0,
+        borderRadius: 4,
+        spacing: 4
+      }]
+    },
+    options: {
+      cutout: '70%',
+      plugins: { legend: { display: false }, tooltip: { enabled: false } },
+      responsive: false
+    }
+  });
+
+  const barCtx = document.getElementById('barChart').getContext('2d');
+  new Chart(barCtx, {
+    type: 'bar',
+    data: {
+      labels: ['Sem 1','Sem 2','Sem 3','Sem 4','Sem 5','Sem 6','Sem 7','Sem 8'],
+      datasets: [{
+        data: [1, 2, 1, 3, 2, 4, 3, 2],
+        backgroundColor: 'rgba(58,143,255,0.25)',
+        borderColor: 'rgba(58,143,255,0.8)',
+        borderWidth: 1,
+        borderRadius: 6
+      }]
+    },
+    options: {
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#8ca3be', font: { size: 11 } } },
+        y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#8ca3be', font: { size: 11 }, stepSize: 1 } }
+      }
+    }
+  });
+});
+</script>
